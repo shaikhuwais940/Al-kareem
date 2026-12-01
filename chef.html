@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#593B27">
+<title>Al Kareem Darbaar | Kitchen</title>
+<style>
+:root{
+--brown:#593B27;--taupe:#A58C7B;--tan:#C1A58B;
+--cream:#E2D4C3;--olive:#686348;--white:#fffaf4;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:#35271e;font-family:Arial,sans-serif}
+button{cursor:pointer;font:inherit}
+header{background:var(--brown);color:white;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-family:Georgia,serif;margin:0;font-size:23px}
+header p{margin:5px 0 0;color:var(--cream);font-size:12px}
+.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--olive);color:white;font-weight:bold}
+.btn.light{background:var(--tan);color:#35271e}
+.btn.red{background:#963f36}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--brown)}
+.login-card{width:min(400px,100%);padding:30px;border-radius:20px;background:var(--cream)}
+.login-card h1{text-align:center;font-family:Georgia,serif;color:var(--brown)}
+input{width:100%;padding:13px;border:1px solid var(--taupe);border-radius:9px;background:var(--white);margin:9px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:18px}
+.stat{background:var(--white);padding:16px;border-radius:13px;border-left:4px solid var(--olive)}
+.stat strong{display:block;font-size:25px;color:var(--brown);margin-top:7px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;padding:0 18px 15px;gap:12px;flex-wrap:wrap}
+.board{display:grid;grid-template-columns:repeat(3,minmax(280px,1fr));gap:15px;padding:0 18px 25px;align-items:start;overflow-x:auto}
+.column{background:#d4c1ad;border-radius:15px;padding:12px;min-height:65vh}
+.column h2{font-family:Georgia,serif;font-size:19px;color:var(--brown);margin:7px 5px 14px;display:flex;justify-content:space-between}
+.count{background:var(--brown);color:white;border-radius:20px;padding:4px 9px;font-size:12px}
+.order{background:var(--white);border-radius:13px;padding:15px;margin-bottom:12px;box-shadow:0 4px 12px #593b2712;cursor:grab}
+.order:active{cursor:grabbing}
+.order.waiting{border:2px solid #a34335}
+.order-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.table{font-size:19px;font-weight:bold;color:var(--brown)}
+.timer{font-size:12px;background:var(--cream);padding:5px 8px;border-radius:20px}
+.waiting .timer{background:#f2d2c8;color:#8c2f24}
+.items{padding:12px 0;line-height:1.8;border-bottom:1px solid var(--cream);font-size:15px}
+.note{font-size:12px;color:#786a5d;margin:10px 0}
+.order-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.total{font-weight:bold;color:var(--brown);font-size:17px}
+.status-btn{background:var(--brown);color:white;border:0;border-radius:8px;padding:9px 12px}
+.drop-hint{font-size:12px;color:#756554;margin:0 5px 12px}
+.empty{text-align:center;color:#817568;padding:30px 8px;font-size:14px}
+#loginError{color:#963f36;font-size:13px}
+@media(max-width:900px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.board{grid-template-columns:repeat(3,300px)}
+}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+ <div class="login-card">
+  <h1>AL KAREEM DARBAAR</h1>
+  <p style="text-align:center">Kitchen Management</p>
+  <h3>Chef Login</h3>
+  <input id="email" type="email" placeholder="Chef email">
+  <input id="password" type="password" placeholder="Password">
+  <button class="btn" style="width:100%" onclick="login()">LOGIN</button>
+  <p id="loginError"></p>
+ </div>
+</div>
+
+<div id="app" style="display:none">
+<header>
+ <div>
+  <h1>AL KAREEM DARBAAR</h1>
+  <p>LIVE KITCHEN MANAGEMENT</p>
+ </div>
+ <div style="display:flex;gap:9px;flex-wrap:wrap">
+  <button class="btn light" id="soundButton" onclick="toggleSound()">🔔 Sound ON</button>
+  <button class="btn red" onclick="logout()">LOGOUT</button>
+ </div>
+</header>
+
+<div class="stats">
+ <div class="stat">New Orders<strong id="newCount">0</strong></div>
+ <div class="stat">Preparing<strong id="preparingCount">0</strong></div>
+ <div class="stat">Ready<strong id="readyCount">0</strong></div>
+ <div class="stat">Served Today<strong id="servedCount">0</strong></div>
+</div>
+
+<div class="toolbar">
+ <div><b>Kitchen Order Board</b><br><small>Drag cards between columns to update status</small></div>
+ <span id="clock"></span>
+</div>
+
+<div class="board">
+ <div class="column" data-status="new" ondragover="allowDrop(event)" ondrop="dropOrder(event,'new')">
+  <h2>NEW ORDERS <span class="count" id="newBadge">0</span></h2>
+  <p class="drop-hint">Drop new orders here</p>
+  <div id="newOrders"></div>
+ </div>
+ <div class="column" data-status="preparing" ondragover="allowDrop(event)" ondrop="dropOrder(event,'preparing')">
+  <h2>PREPARING <span class="count" id="preparingBadge">0</span></h2>
+  <p class="drop-hint">Drop orders being prepared here</p>
+  <div id="preparingOrders"></div>
+ </div>
+ <div class="column" data-status="ready" ondragover="allowDrop(event)" ondrop="dropOrder(event,'ready')">
+  <h2>READY ORDERS <span class="count" id="readyBadge">0</span></h2>
+  <p class="drop-hint">Drop completed orders here</p>
+  <div id="readyOrders"></div>
+ </div>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig={
+ apiKey:"AIzaSyCH9ckkK-AHtIC048kSoO6rcq7eiV5P82s",
+ authDomain:"hotel-al-kareem-darbaar.firebaseapp.com",
+ databaseURL:"https://hotel-al-kareem-darbaar-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId:"hotel-al-kareem-darbaar",
+ storageBucket:"hotel-al-kareem-darbaar.firebasestorage.app",
+ messagingSenderId:"945799169303",
+ appId:"1:945799169303:web:e230fe275f5c8f88dbe352"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.database();
+
+const CHEF_UID="svJp2BrDUKPpQ0PcTbD8NeCJ2BA3";
+let orders={};
+let soundOn=true;
+let firstLoad=true;
+let draggedId=null;
+let soundContext=null;
+
+function login(){
+ auth.signInWithEmailAndPassword(
+  document.getElementById("email").value.trim(),
+  document.getElementById("password").value
+ ).catch(e=>document.getElementById("loginError").textContent=e.message);
+}
+function logout(){auth.signOut()}
+
+auth.onAuthStateChanged(user=>{
+ if(!user){
+  document.getElementById("login").style.display="grid";
+  document.getElementById("app").style.display="none";
+  return;
+ }
+ if(user.uid!==CHEF_UID){
+  auth.signOut();
+  document.getElementById("loginError").textContent="Access denied: Chef account only.";
+  return;
+ }
+ document.getElementById("login").style.display="none";
+ document.getElementById("app").style.display="block";
+ startOrders();
+});
+
+function startOrders(){
+ db.ref("orders").on("value",snapshot=>{
+  const fresh=snapshot.val()||{};
+  if(!firstLoad&&soundOn){
+   const oldIds=new Set(Object.keys(orders));
+   const added=Object.entries(fresh).some(([id,o])=>!oldIds.has(id)&&o.status==="new");
+   if(added)playSound();
+  }
+  firstLoad=false;
+  orders=fresh;
+  render();
+ });
+}
+
+function toggleSound(){
+ soundOn=!soundOn;
+ document.getElementById("soundButton").textContent=soundOn?"🔔 Sound ON":"🔕 Sound OFF";
+ if(soundOn)playSound();
+}
+function playSound(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  soundContext=soundContext||new AC();
+  if(soundContext.state==="suspended")soundContext.resume();
+  const osc=soundContext.createOscillator();
+  const gain=soundContext.createGain();
+  osc.connect(gain);gain.connect(soundContext.destination);
+  osc.frequency.value=880;
+  gain.gain.value=.12;
+  osc.start();
+  osc.stop(soundContext.currentTime+.25);
+ }catch(e){}
+}
+function allowDrop(e){e.preventDefault()}
+function dropOrder(e,status){
+ e.preventDefault();
+ const id=draggedId||e.dataTransfer.getData("text/plain");
+ if(!id||!orders[id])return;
+ db.ref("orders/"+id+"/status").set(status);
+ draggedId=null;
+}
+function formatItems(items){
+ if(!items)return "No items";
+ return Object.values(items).map(i=>
+  '<div><b>'+safe(i.quantity||i.qty||1)+' × '+safe(i.name||i.title||"Item")+'</b></div>'
+ ).join("");
+}
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function elapsed(created){
+ const ms=Math.max(0,Date.now()-Number(created||Date.now()));
+ const mins=Math.floor(ms/60000);
+ const secs=Math.floor(ms/1000)%60;
+ return {mins,secs,text:mins+"m "+secs+"s",late:mins>=20};
+}
+function card(id,o){
+ const t=elapsed(o.createdAt);
+ let next=o.status==="new"?"preparing":o.status==="preparing"?"ready":"served";
+ let label=o.status==="new"?"START PREPARING":o.status==="preparing"?"MARK READY":"MARK SERVED";
+ return '<div class="order '+(t.late?'waiting':'')+'" draggable="true" ondragstart="draggedId=\''+id+'\';event.dataTransfer.setData(\'text/plain\',\''+id+'\')">'+
+ '<div class="order-top"><span class="table">TABLE '+safe(o.tableNumber||"?")+'</span><span class="timer" id="timer-'+id+'">'+t.text+'</span></div>'+
+ '<div class="items">'+formatItems(o.items)+'</div>'+
+ (o.note?'<div class="note">Note: '+safe(o.note)+'</div>':'')+
+ '<div class="order-bottom"><span class="total">₹'+Number(o.total||0).toLocaleString("en-IN")+'</span>'+
+ '<button class="status-btn" onclick="changeStatus(\''+id+'\',\''+next+'\')">'+label+'</button></div></div>';
+}
+function changeStatus(id,status){
+ db.ref("orders/"+id+"/status").set(status);
+}
+function render(){
+ const active=Object.entries(orders).filter(([id,o])=>
+  ["new","preparing","ready"].includes(o.status||"new")
+ );
+ const groups={new:[],preparing:[],ready:[]};
+ active.forEach(([id,o])=>groups[o.status||"new"].push([id,o]));
+ Object.keys(groups).forEach(status=>{
+  groups[status].sort((a,b)=>Number(a[1].createdAt||0)-Number(b[1].createdAt||0));
+  const target=document.getElementById(status+"Orders");
+  target.innerHTML=groups[status].map(([id,o])=>card(id,o)).join("")||
+   '<div class="empty">No '+status+' orders</div>';
+  document.getElementById(status+"Count").textContent=groups[status].length;
+  document.getElementById(status+"Badge").textContent=groups[status].length;
+ });
+ const today=new Date().toDateString();
+ const served=Object.values(orders).filter(o=>
+  o.status==="served"&&o.createdAt&&new Date(Number(o.createdAt)).toDateString()===today
+ ).length;
+ document.getElementById("servedCount").textContent=served;
+}
+function refreshTimers(){
+ document.getElementById("clock").textContent=new Date().toLocaleTimeString();
+ Object.entries(orders).forEach(([id,o])=>{
+  if(["new","preparing","ready"].includes(o.status||"new")){
+   const el=document.getElementById("timer-"+id);
+   if(!el)return;
+   const t=elapsed(o.createdAt);
+   el.textContent=t.text;
+   el.closest(".order").classList.toggle("waiting",t.late);
+  }
+ });
+}
+setInterval(refreshTimers,1000);
+</script>
+</body>
+</html>

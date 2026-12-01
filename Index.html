@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Al Kareem Darbaar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --brown:#593B27;
+  --taupe:#A58C7B;
+  --tan:#C1A58B;
+  --cream:#E2D4C3;
+  --olive:#686348;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'DM Sans',sans-serif;
+  background:#f9f5ef;
+  color:var(--brown);
+}
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:16px 6%;
+  background:var(--cream);
+}
+.logo-area{display:flex;align-items:center;gap:12px}
+.logo{
+  width:53px;height:53px;
+  object-fit:cover;border-radius:50%;
+  background:var(--tan);
+}
+.logo-area h2{
+  font-family:'Playfair Display',serif;
+  font-size:19px;margin:0;
+}
+.logo-area small{font-size:10px;letter-spacing:2px}
+.nav-links{
+  display:flex;align-items:center;
+  gap:10px;flex-wrap:wrap;
+}
+.nav-links a{
+  text-decoration:none;
+  font-size:12px;font-weight:700;
+  padding:11px 15px;border-radius:6px;
+  color:var(--brown);
+  border:1px solid var(--brown);
+}
+.nav-links .order-link{
+  background:var(--brown);color:white;
+}
+.nav-links a:hover{background:var(--tan);color:var(--brown)}
+.hero{
+  min-height:570px;
+  display:flex;align-items:center;
+  padding:65px 9%;color:white;
+  background:
+    linear-gradient(90deg,rgba(40,25,15,.88),rgba(40,25,15,.35)),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+}
+.hero-content{max-width:650px}
+.eyebrow{
+  letter-spacing:4px;font-size:12px;
+  color:var(--cream);font-weight:700;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.08;margin:18px 0;
+}
+.hero p{
+  font-size:16px;line-height:1.8;
+  max-width:520px;color:#f1e8de;
+}
+.order-btn{
+  display:inline-block;margin-top:20px;
+  padding:15px 30px;border-radius:6px;
+  background:var(--cream);color:var(--brown);
+  text-decoration:none;font-weight:700;
+}
+.order-btn:hover{background:var(--tan)}
+.about{padding:75px 8%;text-align:center}
+.about small{color:var(--olive);letter-spacing:3px;font-weight:700}
+.about h2{
+  font-family:'Playfair Display',serif;
+  font-size:38px;margin:12px 0;
+}
+.about p{
+  max-width:650px;margin:auto;
+  line-height:1.9;color:#816c5c;
+}
+.features{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;padding:0 8% 75px;
+}
+.feature{
+  background:white;padding:28px 20px;
+  border-radius:12px;text-align:center;
+  box-shadow:0 5px 22px #593b2710;
+}
+.feature span{font-size:30px}
+.feature h3{font-family:'Playfair Display',serif;font-size:20px}
+.feature p{color:#887563;font-size:13px;line-height:1.7}
+footer{
+  background:var(--brown);color:var(--cream);
+  text-align:center;padding:30px 15px;
+  font-size:12px;line-height:1.8;
+}
+footer strong{
+  font-family:'Playfair Display',serif;font-size:19px;
+}
+@media(max-width:700px){
+  nav{align-items:flex-start;flex-direction:column;padding:14px 5%}
+  .nav-links{width:100%;gap:7px}
+  .nav-links a{font-size:11px;padding:10px 12px}
+  .logo-area h2{font-size:17px}
+  .hero{min-height:500px;padding:45px 7%}
+  .features{grid-template-columns:1fr;padding:0 7% 55px}
+  .about{padding:55px 7%}
+  .about h2{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo-area">
+    <img class="logo" id="restaurantLogo" src="" alt="Logo">
+    <div>
+      <h2 id="restaurantName">HOTEL AL KAREEM DARBAAR</h2>
+      <small>ROYAL HOSPITALITY</small>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a href="customer.html" class="order-link">ORDER ONLINE</a>
+    <a href="chef.html">CHEF LOGIN</a>
+    <a href="admin.html">ADMIN LOGIN</a>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="eyebrow">WELCOME TO AL KAREEM DARBAAR</div>
+    <h1>A Taste of Tradition.<br>A Touch of Royalty.</h1>
+    <p>
+      Discover a delightful dining experience with rich flavours,
+      delicious food and warm hospitality.
+    </p>
+    <a href="customer.html" class="order-btn">ORDER NOW →</a>
+  </div>
+</section>
+
+<section class="about">
+  <small>OUR PROMISE</small>
+  <h2>Good Food. Great Memories.</h2>
+  <p>
+    At Hotel Al Kareem Darbaar, every meal is an experience.
+    Enjoy delicious flavours and hospitality in a welcoming atmosphere.
+  </p>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <span>🍽️</span>
+    <h3>Delicious Food</h3>
+    <p>Explore our menu and discover dishes prepared with care.</p>
+  </div>
+  <div class="feature">
+    <span>👑</span>
+    <h3>Royal Hospitality</h3>
+    <p>A comfortable dining experience with warm service.</p>
+  </div>
+  <div class="feature">
+    <span>📱</span>
+    <h3>Easy Ordering</h3>
+    <p>Scan your table QR code and order directly from your phone.</p>
+  </div>
+</section>
+
+<footer>
+  <strong id="footerName">HOTEL AL KAREEM DARBAAR</strong>
+  <br>
+  A Taste of Tradition. A Touch of Royalty.
+  <br>
+  © 2026 All Rights Reserved.
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCH9ckkK-AHtIC048kSoO6rcq7eiV5P82s",
+  authDomain: "hotel-al-kareem-darbaar.firebaseapp.com",
+  databaseURL: "https://hotel-al-kareem-darbaar-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "hotel-al-kareem-darbaar",
+  storageBucket: "hotel-al-kareem-darbaar.firebasestorage.app",
+  messagingSenderId: "945799169303",
+  appId: "1:945799169303:web:e230fe275f5c8f88dbe352",
+  measurementId: "G-QRT9PCR257"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.database();
+
+function safeImage(url){
+  try{
+    const u=new URL(url);
+    return ["https:","http:"].includes(u.protocol)?url:"";
+  }catch(e){return "";}
+}
+
+auth.signInAnonymously().then(()=>{
+  db.ref("settings").on("value",snapshot=>{
+    const s=snapshot.val()||{};
+
+    if(s.restaurantName){
+      document.getElementById("restaurantName").textContent=s.restaurantName;
+      document.getElementById("footerName").textContent=s.restaurantName;
+      document.title=s.restaurantName;
+    }
+
+    if(s.logoUrl){
+      document.getElementById("restaurantLogo").src=safeImage(s.logoUrl);
+    }
+
+    if(s.bannerUrl){
+      const banner=safeImage(s.bannerUrl);
+      if(banner){
+        document.getElementById("hero").style.backgroundImage=
+          "linear-gradient(90deg,rgba(40,25,15,.88),rgba(40,25,15,.35)),url('"+
+          banner.replace(/'/g,"%27")+"')";
+      }
+    }
+  });
+}).catch(error=>console.error("Firebase:",error));
+</script>
+
+</body>
+</html>
