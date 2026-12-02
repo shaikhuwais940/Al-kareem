@@ -1,0 +1,746 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Al Kareem Darbaar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --brown:#593B27;
+  --taupe:#A58C7B;
+  --tan:#C1A58B;
+  --cream:#E2D4C3;
+  --olive:#686348;
+  --white:#fffaf4;
+  --green:#64764e;
+  --shadow:0 8px 28px rgba(70,45,28,.10);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--white);
+  color:var(--brown);
+  font-family:'DM Sans',sans-serif;
+}
+button{font-family:inherit;cursor:pointer}
+header{
+  background:var(--cream);
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 12px #593b2712;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:54px;height:54px;border-radius:50%;
+  object-fit:cover;background:var(--tan);
+}
+.brand h1{
+  font-family:'Playfair Display',serif;
+  font-size:21px;margin:0;
+}
+.brand small{font-size:11px;letter-spacing:2px}
+.table-tag{
+  background:var(--brown);color:white;
+  padding:9px 14px;border-radius:30px;
+  font-size:12px;white-space:nowrap;
+}
+.hero{
+  margin:18px auto;
+  width:92%;
+  max-width:1200px;
+  height:220px;
+  border-radius:18px;
+  overflow:hidden;
+  background:linear-gradient(90deg,#593b27d9,#593b2755),url('') center/cover;
+  display:flex;align-items:center;
+  padding:35px;color:white;
+}
+.hero h2{
+  font-family:'Playfair Display',serif;
+  font-size:36px;margin:0 0 8px;
+}
+.hero p{margin:0;font-size:14px}
+main{max-width:1200px;margin:auto;padding:0 4% 110px}
+.section-heading{
+  font-family:'Playfair Display',serif;
+  font-size:27px;margin:30px 0 15px;
+}
+.categories{
+  display:flex;gap:10px;overflow-x:auto;
+  padding:3px 0 14px;
+  scrollbar-width:none;
+}
+.categories::-webkit-scrollbar{display:none}
+.category{
+  flex:0 0 auto;border:1px solid var(--tan);
+  background:transparent;color:var(--brown);
+  border-radius:25px;padding:10px 18px;
+  font-size:13px;
+}
+.category.active{
+  background:var(--brown);color:white;
+  border-color:var(--brown);
+}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
+  gap:17px;
+}
+.dish{
+  background:white;border-radius:17px;
+  overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid #e2d4c355;
+}
+.dish-img{
+  width:100%;height:175px;object-fit:cover;
+  background:var(--cream);
+}
+.dish-content{padding:15px}
+.dish-name{
+  font-family:'Playfair Display',serif;
+  font-size:19px;margin:0 0 6px;
+}
+.dish-desc{font-size:12px;color:#8a7767;min-height:30px}
+.dish-bottom{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-top:12px;gap:10px;
+}
+.price{font-weight:700;font-size:16px}
+.qty{
+  display:flex;align-items:center;gap:12px;
+  border:1px solid var(--tan);border-radius:30px;
+  padding:5px 9px;
+}
+.qty button{
+  border:0;background:var(--brown);color:white;
+  width:26px;height:26px;border-radius:50%;
+  font-size:17px;
+}
+.qty span{font-weight:700;min-width:12px;text-align:center}
+.empty{
+  padding:45px 15px;text-align:center;
+  color:#927c69;background:#fff;border-radius:15px;
+}
+.cart-float{
+  position:fixed;bottom:18px;left:50%;
+  transform:translateX(-50%);
+  width:min(92%,480px);
+  background:var(--brown);color:white;
+  border:0;border-radius:14px;
+  padding:16px 20px;
+  display:none;justify-content:space-between;
+  align-items:center;box-shadow:0 8px 30px #593b2760;
+  z-index:20;font-weight:700;
+}
+.overlay{
+  position:fixed;inset:0;background:#21170fc0;
+  z-index:30;display:none;align-items:flex-end;
+  justify-content:center;
+}
+.panel{
+  background:var(--white);width:100%;
+  max-width:600px;max-height:90vh;
+  overflow:auto;border-radius:22px 22px 0 0;
+  padding:22px;
+}
+.panel-head{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:18px;
+}
+.panel-head h2{
+  font-family:'Playfair Display',serif;margin:0;
+}
+.close{
+  border:0;background:var(--cream);
+  color:var(--brown);border-radius:50%;
+  width:34px;height:34px;font-size:20px;
+}
+.cart-line{
+  display:flex;justify-content:space-between;
+  gap:12px;padding:13px 0;border-bottom:1px solid var(--cream);
+}
+.cart-line small{color:#927c69}
+.total{
+  display:flex;justify-content:space-between;
+  font-size:19px;font-weight:700;
+  padding:18px 0;
+}
+.primary{
+  width:100%;padding:15px;
+  border:0;border-radius:12px;
+  background:var(--brown);color:white;
+  font-size:15px;font-weight:700;
+}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.status-screen{
+  display:none;position:fixed;inset:0;
+  z-index:50;background:var(--white);
+  overflow:auto;padding:35px 20px;
+  text-align:center;
+}
+.success-icon{
+  width:82px;height:82px;border-radius:50%;
+  margin:20px auto;background:#dce9cf;
+  color:var(--green);font-size:48px;
+  display:grid;place-items:center;
+  animation:pop .45s ease-out;
+}
+@keyframes pop{
+  from{transform:scale(.5);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+.status-card{
+  background:white;border-radius:16px;
+  box-shadow:var(--shadow);padding:22px;
+  max-width:440px;margin:25px auto;
+}
+.status-step{
+  padding:13px;margin:8px 0;
+  border-radius:10px;background:#f2ece5;
+  color:#9a8878;
+}
+.status-step.active{
+  background:#e1e9d7;color:#526541;font-weight:700;
+}
+.muted{color:#917d6c;font-size:13px}
+.loader{text-align:center;padding:50px}
+@media(max-width:600px){
+  header{padding:12px 4%}
+  .brand h1{font-size:17px}
+  .hero{height:175px;padding:22px}
+  .hero h2{font-size:27px}
+  .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .dish-img{height:125px}
+  .dish-content{padding:10px}
+  .dish-name{font-size:16px}
+  .dish-desc{font-size:11px}
+  .dish-bottom{align-items:flex-start;flex-direction:column}
+  .qty{align-self:flex-end}
+}
+
+/* PHONE-FIRST CUSTOMER EXPERIENCE */
+html{width:100%;min-height:100%;-webkit-text-size-adjust:100%}
+body{width:100%;min-width:0;overflow-x:hidden}
+header{width:100%;max-width:480px;margin:0 auto;padding:11px 14px;gap:8px}
+.logo{width:44px;height:44px;flex:0 0 44px}
+.brand{gap:9px}
+.brand h1{font-size:16px;line-height:1.15}
+.brand small{font-size:8px;letter-spacing:1px}
+.table-tag{padding:8px 10px;font-size:11px}
+.hero{width:calc(100% - 24px);max-width:456px;height:155px;margin:12px auto;border-radius:15px;padding:18px}
+.hero h2{font-size:25px;line-height:1.12}
+.hero p{font-size:12px;max-width:250px;line-height:1.4}
+main{width:100%;max-width:480px;margin:0 auto;padding:0 12px 105px}
+.section-heading{font-size:23px;margin:22px 0 12px}
+.categories{gap:8px;padding:2px 0 12px}
+.category{padding:9px 14px;font-size:12px;min-height:38px}
+.menu-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.dish{display:grid;grid-template-columns:112px minmax(0,1fr);min-width:0;border-radius:14px}
+.dish-img{width:112px;height:100%;min-height:132px;max-height:160px;object-fit:cover}
+.dish-content{padding:11px;min-width:0}
+.dish-name{font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.dish-desc{font-size:11px;min-height:0;line-height:1.35;margin-top:4px}
+.dish-bottom{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.price{font-size:15px}
+.qty{align-self:auto;gap:10px;padding:4px 7px}
+.qty button{width:32px;height:32px;font-size:19px;touch-action:manipulation}
+.qty span{min-width:14px}
+.cart-float{width:calc(100% - 24px);max-width:456px;bottom:max(12px,env(safe-area-inset-bottom));padding:15px 16px;border-radius:13px}
+.overlay{padding:0;align-items:flex-end}
+.panel{width:100%;max-width:480px;max-height:88dvh;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;overflow-y:auto}
+.panel-head h2{font-size:22px}
+.close{width:40px;height:40px;font-size:23px}
+.cart-line{align-items:center;padding:12px 0}
+.cart-line button{min-width:30px;min-height:30px;border:0;border-radius:8px;background:var(--cream);color:var(--brown);font-size:18px}
+.primary{min-height:50px;touch-action:manipulation}
+.status-screen{padding:25px 14px calc(25px + env(safe-area-inset-bottom))}
+.status-card{width:100%;max-width:420px;padding:18px 14px}
+@media(min-width:600px){
+ body{background:#e8dfd5}
+ header{box-shadow:0 2px 12px #593b2712}
+ .hero,main{background:var(--white)}
+ .hero{margin-top:14px}
+ main{padding-left:14px;padding-right:14px}
+}
+@media(max-width:360px){
+ .brand h1{font-size:14px}
+ .brand small{font-size:7px;letter-spacing:.7px}
+ .table-tag{font-size:10px;padding:7px 8px}
+ .dish{grid-template-columns:96px minmax(0,1fr)}
+ .dish-img{width:96px;min-height:126px}
+ .dish-content{padding:9px}
+ .dish-name{font-size:15px}
+ .qty{gap:7px}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img class="logo" id="logo" src="" alt="Restaurant Logo">
+    <div>
+      <h1 id="restaurantName">HOTEL AL KAREEM DARBAAR</h1>
+      <small>AUTHENTIC TASTE • ROYAL HOSPITALITY</small>
+    </div>
+  </div>
+  <div class="table-tag" id="tableTag">TABLE 01</div>
+</header>
+
+<div class="hero" id="hero">
+  <div>
+    <h2>Welcome to<br>Al Kareem Darbaar</h2>
+    <p>Discover delicious food, freshly prepared for you.</p>
+  </div>
+</div>
+
+<main>
+  <h2 class="section-heading">Explore Our Menu</h2>
+  <div class="categories" id="categories">
+    <div class="loader">Loading menu...</div>
+  </div>
+  <div class="menu-grid" id="menu">
+    <div class="loader">Preparing your menu...</div>
+  </div>
+</main>
+
+<button class="cart-float" id="cartButton" onclick="openCart()">
+  <span>VIEW CART</span>
+  <span id="cartSummary">0 items • ₹0</span>
+</button>
+
+<div class="overlay" id="cartOverlay" onclick="outsideClose(event)">
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Your Cart</h2>
+      <button class="close" onclick="closeCart()">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="total">
+      <span>Total Amount</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="primary" id="placeOrder" onclick="placeOrder()">
+      PLACE ORDER
+    </button>
+    <p class="muted" style="text-align:center">Payment can be completed at the restaurant.</p>
+  </div>
+</div>
+
+<div class="status-screen" id="statusScreen">
+  <div class="success-icon">✓</div>
+  <h1 style="font-family:'Playfair Display',serif">Order Placed!</h1>
+  <p class="muted">Your order has been sent to our kitchen.</p>
+
+  <div class="status-card">
+    <p class="muted">ORDER NUMBER</p>
+    <h2 id="orderNumber">---</h2>
+    <p>Table <strong id="successTable">01</strong></p>
+    <hr style="border:0;border-top:1px solid #e2d4c3;margin:20px 0">
+    <h3 id="currentStatus">Order Received</h3>
+    <p class="muted">Live order progress</p>
+    <div id="statusSteps">
+      <div class="status-step active">✓ Order Received</div>
+      <div class="status-step">Preparing</div>
+      <div class="status-step">Ready to Serve</div>
+      <div class="status-step">Served</div>
+    </div>
+    <p class="muted" id="paymentStatus">Payment: Unpaid</p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCH9ckkK-AHtIC048kSoO6rcq7eiV5P82s",
+  authDomain: "hotel-al-kareem-darbaar.firebaseapp.com",
+  databaseURL: "https://hotel-al-kareem-darbaar-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "hotel-al-kareem-darbaar",
+  storageBucket: "hotel-al-kareem-darbaar.firebasestorage.app",
+  messagingSenderId: "945799169303",
+  appId: "1:945799169303:web:e230fe275f5c8f88dbe352",
+  measurementId: "G-QRT9PCR257"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.database();
+
+const params = new URLSearchParams(window.location.search);
+const tableNumber = (params.get("table") || "01").trim();
+
+document.getElementById("tableTag").textContent =
+  "TABLE " + tableNumber;
+document.getElementById("successTable").textContent =
+  tableNumber;
+
+let categories = [];
+let dishes = {};
+let cart = {};
+let activeCategory = "all";
+let currentOrderId = null;
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function money(value){
+  return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
+
+function safeImage(url){
+  if(typeof url !== "string") return "";
+  try{
+    const parsed = new URL(url);
+    return ["https:","http:"].includes(parsed.protocol) ? url : "";
+  }catch(e){ return ""; }
+}
+
+function getName(item){
+  return item.name || item.title || "Menu Item";
+}
+
+function getCategoryId(item){
+  return item.category || item.categoryId || "";
+}
+
+async function startApp(){
+  try{
+    await auth.signInAnonymously();
+    loadSettings();
+    loadMenu();
+  }catch(error){
+    console.error(error);
+    document.getElementById("menu").innerHTML =
+      '<div class="empty">Unable to connect. Please refresh this page.</div>';
+  }
+}
+
+function loadSettings(){
+  db.ref("settings").on("value", snapshot => {
+    const s = snapshot.val() || {};
+
+    if(s.restaurantName){
+      document.getElementById("restaurantName").textContent =
+        s.restaurantName;
+    }
+
+    if(s.logoUrl){
+      document.getElementById("logo").src = safeImage(s.logoUrl);
+    }
+
+    if(s.bannerUrl){
+      const banner = safeImage(s.bannerUrl);
+      if(banner){
+        document.getElementById("hero").style.backgroundImage =
+          "linear-gradient(90deg,#593b27d9,#593b2755),url('" +
+          banner.replace(/'/g,"%27") + "')";
+      }
+    }
+  });
+}
+
+function loadMenu(){
+  db.ref("menu").on("value", snapshot => {
+    const data = snapshot.val() || {};
+
+    const rawCategories = data.categories || {};
+    categories = Object.entries(rawCategories).map(([id,value]) => ({
+      id,
+      name: typeof value === "string"
+        ? value
+        : (value.name || value.title || "Category")
+    }));
+
+    dishes = data.items || {};
+
+    renderCategories();
+    renderMenu();
+  }, error => {
+    console.error(error);
+    document.getElementById("menu").innerHTML =
+      '<div class="empty">Menu could not be loaded. Please try again.</div>';
+  });
+}
+
+function renderCategories(){
+  const container = document.getElementById("categories");
+
+  let html = `
+    <button class="category ${activeCategory==="all"?"active":""}"
+    onclick="selectCategory('all')">All Items</button>
+  `;
+
+  categories.forEach(cat => {
+    html += `
+      <button class="category ${activeCategory===cat.id?"active":""}"
+      onclick="selectCategory('${escapeHTML(cat.id)}')">
+      ${escapeHTML(cat.name)}
+      </button>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+function selectCategory(id){
+  activeCategory = id;
+  renderCategories();
+  renderMenu();
+}
+
+function renderMenu(){
+  const container = document.getElementById("menu");
+
+  const entries = Object.entries(dishes).filter(([id,item]) => {
+    if(!item || item.available === false || item.isAvailable === false) return false;
+    return activeCategory === "all" ||
+      getCategoryId(item) === activeCategory;
+  });
+
+  if(!entries.length){
+    container.innerHTML =
+      '<div class="empty">No dishes available in this section yet.</div>';
+    return;
+  }
+
+  container.innerHTML = entries.map(([id,item]) => {
+    const name = getName(item);
+    const price = Number(item.price || 0);
+    const image = safeImage(item.imageUrl || item.image || item.photo);
+    const quantity = cart[id]?.quantity || 0;
+
+    return `
+      <article class="dish">
+        <img class="dish-img"
+          src="${escapeHTML(image || 'https://placehold.co/500x350/e2d4c3/593b27?text=Al+Kareem')}"
+          alt="${escapeHTML(name)}"
+          onerror="this.src='https://placehold.co/500x350/e2d4c3/593b27?text=Al+Kareem'">
+
+        <div class="dish-content">
+          <h3 class="dish-name">${escapeHTML(name)}</h3>
+          <div class="dish-desc">${escapeHTML(item.description || "")}</div>
+
+          <div class="dish-bottom">
+            <span class="price">${money(price)}</span>
+            <div class="qty">
+              <button onclick="changeQty('${escapeHTML(id)}',-1)">−</button>
+              <span id="qty-${escapeHTML(id)}">${quantity}</span>
+              <button onclick="changeQty('${escapeHTML(id)}',1)">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function changeQty(id,change){
+  const item = dishes[id];
+  if(!item) return;
+
+  const current = cart[id]?.quantity || 0;
+  const next = current + change;
+
+  if(next <= 0){
+    delete cart[id];
+  }else{
+    cart[id] = {
+      name:getName(item),
+      price:Number(item.price || 0),
+      quantity:next,
+      imageUrl:safeImage(item.imageUrl || item.image || item.photo)
+    };
+  }
+
+  renderMenu();
+  updateCartButton();
+  if(document.getElementById('cartOverlay').style.display === 'flex') renderCart();
+}
+
+function cartCount(){
+  return Object.values(cart).reduce((sum,item) =>
+    sum + item.quantity,0);
+}
+
+function cartTotal(){
+  return Object.values(cart).reduce((sum,item) =>
+    sum + item.price * item.quantity,0);
+}
+
+function updateCartButton(){
+  const button = document.getElementById("cartButton");
+  const count = cartCount();
+
+  button.style.display = count ? "flex" : "none";
+
+  document.getElementById("cartSummary").textContent =
+    count + (count===1?" item":" items") + " • " + money(cartTotal());
+}
+
+function openCart(){
+  renderCart();
+  document.getElementById("cartOverlay").style.display = "flex";
+}
+
+function closeCart(){
+  document.getElementById("cartOverlay").style.display = "none";
+}
+
+function outsideClose(event){
+  if(event.target.id === "cartOverlay") closeCart();
+}
+
+function renderCart(){
+  const container = document.getElementById("cartItems");
+
+  const entries = Object.entries(cart);
+
+  if(!entries.length){
+    container.innerHTML = '<div class="empty">Your cart is empty.</div>';
+  }else{
+    container.innerHTML = entries.map(([id,item]) => `
+      <div class="cart-line">
+        <div>
+          <strong>${escapeHTML(item.name)}</strong><br>
+          <small>${money(item.price)} × ${item.quantity}</small>
+        </div>
+        <div style="text-align:right">
+          <strong>${money(item.price*item.quantity)}</strong><br>
+          <small>
+            <button onclick="changeQty('${escapeHTML(id)}',-1)">−</button>
+            ${item.quantity}
+            <button onclick="changeQty('${escapeHTML(id)}',1)">+</button>
+          </small>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("cartTotal").textContent =
+    money(cartTotal());
+
+  document.getElementById("placeOrder").disabled =
+    !entries.length;
+}
+
+async function placeOrder(){
+  if(!auth.currentUser){
+    alert("Please wait while we connect.");
+    return;
+  }
+
+  const entries = Object.entries(cart);
+  if(!entries.length) return;
+
+  const button = document.getElementById("placeOrder");
+  button.disabled = true;
+  button.textContent = "PLACING ORDER...";
+
+  const orderItems = {};
+
+  entries.forEach(([id,item]) => {
+    orderItems[id] = {
+      name:item.name,
+      price:item.price,
+      quantity:item.quantity,
+      imageUrl:item.imageUrl || ""
+    };
+  });
+
+  const order = {
+    tableNumber:tableNumber,
+    customerUid:auth.currentUser.uid,
+    items:orderItems,
+    total:cartTotal(),
+    status:"new",
+    paymentStatus:"unpaid",
+    createdAt:Date.now()
+  };
+
+  try{
+    const newOrder = db.ref("orders").push();
+    await newOrder.set(order);
+
+    currentOrderId = newOrder.key;
+    cart = {};
+    updateCartButton();
+    closeCart();
+    showOrderStatus(currentOrderId);
+
+  }catch(error){
+    console.error(error);
+    alert("Order could not be placed. Please try again.");
+    button.disabled = false;
+    button.textContent = "PLACE ORDER";
+  }
+}
+
+function showOrderStatus(orderId){
+  document.getElementById("statusScreen").style.display = "block";
+  document.getElementById("orderNumber").textContent =
+    orderId.slice(-7).toUpperCase();
+
+  db.ref("orders/" + orderId).on("value",snapshot => {
+    const order = snapshot.val();
+
+    if(!order) return;
+
+    updateStatus(order.status || "new");
+    document.getElementById("paymentStatus").textContent =
+      "Payment: " + (order.paymentStatus || "unpaid").toUpperCase();
+  },error => {
+    console.error("Order tracking error:",error);
+  });
+}
+
+function updateStatus(status){
+  const steps = [
+    {key:"new",label:"Order Received"},
+    {key:"preparing",label:"Preparing"},
+    {key:"ready",label:"Ready to Serve"},
+    {key:"served",label:"Served"}
+  ];
+
+  const index = steps.findIndex(step => step.key === status);
+
+  document.getElementById("currentStatus").textContent =
+    status === "cancelled" ? "Order Cancelled" :
+    (steps[index]?.label || "Order Received");
+
+  document.getElementById("statusSteps").innerHTML =
+    steps.map((step,i) => `
+      <div class="status-step ${i <= index && status!=="cancelled"?"active":""}">
+        ${i <= index && status!=="cancelled"?"✓ ":""}${step.label}
+      </div>
+    `).join("");
+
+  if(status === "cancelled"){
+    document.getElementById("statusSteps").innerHTML =
+      '<div class="status-step">This order has been cancelled.</div>';
+  }
+}
+
+startApp();
+</script>
+
+</body>
+</html>
